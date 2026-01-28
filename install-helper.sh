@@ -320,10 +320,10 @@ pushd .
   # configure & build
   # #################################################
   cmake_common_options="-DCMAKE_INSTALL_PREFIX=${install_prefix}
-                        -DHPL_MPI_DIR=${with_mpi} -DROCM_PATH=${with_rocm} -DROCBLAS_PATH=${with_rocblas}"
+                        -DHPL_MPI_DIR=${with_mpi} -DROCM_PATH=${with_rocm} -DROCBLAS_PATH=${with_rocblas} "
 
   if [[ "${with_mpi_gtl}" != none ]]; then
-    cmake_common_options="${cmake_common_options} -DMPI_GTL=${with_mpi_gtl}"
+    cmake_common_options="${cmake_common_options} -DMPI_GTL=${with_mpi_gtl} -DGTL_LIB=${with_mpi_gtl}/lib/libmpi_gtl_hsa.so "
   fi
   
 
